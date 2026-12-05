@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: https://image.tmdb.org; connect-src https://api.themoviedb.org https://zh.wikipedia.org https://en.wikipedia.org; base-uri 'none'; form-action 'self'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#141518"><meta name="description" content="按片名与地区查找正版影视观看渠道。">
+<title>片场索引 · 正版影视检索</title><link rel="stylesheet" href="./style.css">
+<script type="module" src="./app.js"></script></head>
+<body>
+<header><div class="wrap top"><a class="brand" href="./" aria-label="片场索引首页"><span class="brandicon" aria-hidden="true">▶</span>片场索引</a><span class="topnote">电影与剧集 · 正版观看指南</span><button id="settings" type="button" class="ghost">数据设置</button></div></header>
+<main class="wrap">
+<section class="hero" aria-labelledby="headline">
+<div class="hero-text"><div class="eyebrow"><span></span> 片名检索 / 流媒体指南</div><h1 id="headline">这部片，<br><em>在哪看？</em></h1><p>按片名和地区查找正版观看渠道。</p></div>
+<div class="visual" aria-hidden="true"><svg viewBox="0 0 400 275" fill="none">
+<defs><pattern id="holes" width="29" height="14" patternUnits="userSpaceOnUse"><rect x="7" y="3" width="14" height="7" rx="2" fill="#a98057" fill-opacity=".44"/></pattern><linearGradient id="film" x1="0" y1="0" x2="330" y2="180" gradientUnits="userSpaceOnUse"><stop stop-color="#f4ab62"/><stop offset="1" stop-color="#794936"/></linearGradient></defs>
+<circle cx="245" cy="122" r="102" stroke="#b4794b" stroke-opacity=".23"/><circle cx="245" cy="122" r="123" stroke="#b4794b" stroke-opacity=".14"/>
+<g transform="translate(41 65) rotate(-13 158 68)"><rect width="340" height="140" rx="7" fill="#17191b" stroke="#aa764e"/><rect x="3" y="4" width="332" height="14" fill="url(#holes)"/><rect x="3" y="122" width="332" height="14" fill="url(#holes)"/>
+<rect x="14" y="23" width="96" height="94" rx="3" fill="#382e2d"/><path d="M16 99 51 62l15 15 16-17 25 29v25H16z" fill="#785244"/><circle cx="75" cy="48" r="11" fill="#bc8b64"/>
+<rect x="122" y="23" width="96" height="94" rx="3" fill="url(#film)"/><circle cx="170" cy="70" r="24" fill="#211e22" fill-opacity=".8"/><path d="m164 58 20 12-20 12z" fill="#fce1b8"/>
+<rect x="230" y="23" width="96" height="94" rx="3" fill="#383030"/><path d="M233 101h90M239 86l18-15 16 10 19-30 26 19" stroke="#c29066" stroke-opacity=".8" stroke-width="2"/><circle cx="293" cy="51" r="4" fill="#e0a776"/>
+</g></svg></div></section>
+<form id="search" role="search">
+<label class="sr" for="query">电影或剧集名</label><div class="querybox"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="query" name="q" type="search" placeholder="输入片名，如：行尸走肉、三体" maxlength="100" autocomplete="off" required></div>
+<div class="selectbox"><label for="region">地区</label><select name="region" id="region"><option value="CN">中国大陆</option><option value="TW">中国台湾</option><option value="HK">中国香港</option><option value="US">美国</option><option value="GB">英国</option><option value="JP">日本</option><option value="SG">新加坡</option><option value="CA">加拿大</option><option value="AU">澳大利亚</option><option value="KR">韩国</option></select></div>
+<button class="submit" type="submit">查找渠道</button></form>
+<div class="suggest"><span>试试搜索</span><button type="button" data-q="行尸走肉">行尸走肉</button><button type="button" data-q="三体">三体</button><button type="button" data-q="遗传厄运">遗传厄运</button><button type="button" data-q="星际穿越">星际穿越</button></div>
+<section id="results" aria-labelledby="sectionTitle"><div class="sectionhead"><div><div class="eyebrow">观看指南</div><h2 id="sectionTitle">试查这些片名</h2></div><div id="regionBadge"></div></div>
+<nav id="types" aria-label="作品类型"><button data-kind="all" aria-pressed="true">全部</button><button data-kind="movie" aria-pressed="false">电影</button><button data-kind="tv" aria-pressed="false">剧集</button></nav>
+<p id="status" role="status" aria-live="polite"></p><div id="cards"></div><div id="fallback" hidden></div></section>
+<footer><strong>片场索引</strong><span>只链接正版平台，不提供视频播放。片库会变化，以平台和账号实际显示为准。</span><a href="https://www.justwatch.com/" target="_blank" rel="noopener noreferrer">JustWatch</a><a href="https://www.themoviedb.org/" target="_blank" rel="noopener noreferrer">TMDB</a></footer>
+</main>
+<dialog id="dialog"><form id="settingsForm"><div class="dialoghead"><h2>数据设置</h2><button id="close" class="ghost" type="button" aria-label="关闭">关闭</button></div><p>不填也能查本站已核对的条目，以及使用外部正版平台搜索。连接 TMDB 可在本站查更多片名，并按地区获取 JustWatch 提供的渠道；中国大陆覆盖仍有限。</p><label for="token">TMDB API 读取访问令牌或 v3 API Key</label><input id="token" type="password" autocomplete="off" spellcheck="false" placeholder="仅在当前浏览器标签页使用"><p class="small">令牌只保存在本标签页会话，并直接发给 TMDB。未连接 TMDB 时，会向维基百科查询片名。请不要把令牌发到聊天里。</p><p class="small"><a href="https://www.themoviedb.org/settings/api" target="_blank" rel="noopener noreferrer">在 TMDB 获取 API 凭证</a></p><div class="dialogactions"><button type="button" id="clear" class="ghost">断开</button><button type="submit" class="submit">保存并使用</button></div></form></dialog>
+</body></html>
